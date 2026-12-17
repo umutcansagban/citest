@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+
+<div>
+    <form method="post" action="{{ url_for('kitap_ekle') }}">
+        <label id="kitap_label" >Kitap Adı</label>
+        <input aria-label="kitap_label" type="text" name="kitap_baslik" required>
+
+        <label id="kitapyazar_label" >Kitap Yazarı</label>
+        <input aria-label="kitapyazar_label" type="text" name="kitap_yazar" required>
+        <br/><br/>
+        
+        <input type="submit" name="btn" value="Kaydet" />
+    </form>
+
+</div>
+
+
+{% endblock %}

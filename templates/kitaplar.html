@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+    Kitap Listesi
+    <ul>
+        {% for kitap in kitap_liste %}
+            <li><a href="{{ url_for('kitap_listesi')}}/{{kitap.id}}" > {{ kitap.baslik}}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

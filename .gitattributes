@@ -1,0 +1,5 @@
+* text=auto
+*.yml eol=lf
+*.py eol=lf
+*.css eol=lf
+*.html eol=lf

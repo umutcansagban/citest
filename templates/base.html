@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>{% block baslik %}Kütüphane{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('ana_sayfa')}}" >Anasayfa</a>
+    <a href="{{ url_for('kitap_ekle')}}">Kitap Ekle</a>
+    <a href="{{ url_for('kitap_listesi')}}">Kitaplar</a>
+    <a href="{{ url_for('hakkinda')}}" >Hakkında</a>
+  </nav>
+  <main>
+    {% block icerik %}{% endblock %}
+  </main>
+</body>
+</html>
