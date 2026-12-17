@@ -23,8 +23,17 @@ jobs:
 
       - name: Uygulamayı başlat
         run: |
-          python app.py &
-          sleep 5
+          python app.py > app.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:5000/ > /dev/null; then
+              echo "Uygulama hazır."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Uygulama zamanında ayağa kalkmadı. Loglar:"
+          cat app.log
+          exit 1
 
       - name: Testler
         run: python -m pytest -v
