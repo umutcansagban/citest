@@ -25,7 +25,7 @@ def test_kitap_ekle():
 
 def test_kitap_ekle_push():
     with sync_playwright() as p:
-        tarayici = p.chromium.launch(headless=False)
+        tarayici = p.chromium.launch()
         sayfa = tarayici.new_page()
         sayfa.goto(ADRES+"/kitap-ekle")
         submit_button = sayfa.get_by_role("button", name="Kaydet")
@@ -47,7 +47,7 @@ from playwright.sync_api import Playwright, sync_playwright, expect
 
 
 def run(playwright: Playwright) -> None:
-    browser = playwright.chromium.launch(headless=False)
+    browser = playwright.chromium.launch()
     context = browser.new_context()
     page = context.new_page()
     page.goto("http://127.0.0.1:5000/")
